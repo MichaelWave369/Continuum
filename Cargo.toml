@@ -1,0 +1,14 @@
+[package]
+name = "continuum"
+version = "0.1.0"
+edition = "2021"
+description = "Local-first, evidence-bounded experiential continuity research"
+license = "MIT"
+
+[lib]
+name = "continuum"
+path = "src/lib.rs"
+
+[[bin]]
+name = "continuum"
+path = "src/main.rs"

@@ -1,0 +1,19 @@
+name: First Experience
+on:
+  push:
+  pull_request:
+jobs:
+  rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Test
+        run: cargo test --offline --locked
+      - name: Clippy
+        run: cargo clippy --all-targets --offline --locked -- -D warnings
